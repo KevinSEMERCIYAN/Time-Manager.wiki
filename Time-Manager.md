@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>TimeManager — Wiki</title>
+
   <style>
     :root{
       --bg:#0b0f19;
@@ -35,11 +36,13 @@
     a{ color:var(--accent); text-decoration:none; }
     a:hover{ text-decoration:underline; }
     code, pre{ font-family:var(--mono); }
+
     .wrap{
       max-width:1200px;
       margin:0 auto;
       padding:28px 18px 60px;
     }
+
     header{
       display:flex;
       gap:14px;
@@ -84,6 +87,7 @@
       white-space:nowrap;
     }
     .badge strong{ font-weight:600; }
+
     .layout{
       display:grid;
       grid-template-columns: 310px 1fr;
@@ -93,6 +97,7 @@
     @media (max-width: 980px){
       .layout{ grid-template-columns: 1fr; }
     }
+
     .sidebar{
       position:sticky;
       top:16px;
@@ -123,6 +128,7 @@
       outline:none;
     }
     .search input::placeholder{ color:#7b88a8; }
+
     .nav{
       padding:10px;
       display:flex;
@@ -176,15 +182,10 @@
       border-top:1px solid rgba(34,49,85,.45);
     }
     .page.active{ display:block; }
-    .page h2{
-      margin:0 0 8px;
-      font-size:20px;
-    }
+    .page h2{ margin:0 0 8px; font-size:20px; }
     .page p{ margin: 8px 0 12px; color: #d8dee9; }
     .muted{ color: var(--muted); }
-    .hr{
-      height:1px; background: rgba(34,49,85,.6); margin:18px 0;
-    }
+    .hr{ height:1px; background: rgba(34,49,85,.6); margin:18px 0; }
 
     .callout{
       border:1px solid rgba(96,165,250,.28);
@@ -206,19 +207,17 @@
       margin-top:10px;
     }
     @media (max-width: 860px){ .grid{ grid-template-columns:1fr; } }
+
     .card{
       border:1px solid rgba(34,49,85,.7);
       background: rgba(11,18,35,.55);
       border-radius: 14px;
       padding:14px 14px;
     }
-    .card h3{
-      margin:0 0 6px;
-      font-size:15px;
-      letter-spacing:.2px;
-    }
+    .card h3{ margin:0 0 6px; font-size:15px; letter-spacing:.2px; }
     .card ul{ margin:10px 0 0 18px; color:#d8dee9; }
     .card li{ margin:6px 0; }
+
     .table{
       width:100%;
       border-collapse:separate;
@@ -265,11 +264,8 @@
       overflow:auto;
       margin: 10px 0 14px;
     }
-    .mini{
-      font-size:12px;
-      color:var(--muted);
-      margin-top:6px;
-    }
+
+    .mini{ font-size:12px; color:var(--muted); margin-top:6px; }
     .footer{
       margin-top:18px;
       padding:14px 18px;
@@ -300,7 +296,7 @@
         <h1>TimeManager — Wiki</h1>
         <p class="subtitle">
           Pointage, gestion des équipes et des collaborateurs, avec authentification
-          <strong>Active Directory (LDAPS)</strong> et logique métier <strong>côté backend</strong> (RBAC + audit + DB).
+          <strong>Active Directory (LDAPS)</strong> et logique métier côté backend (RBAC + audit + DB).
         </p>
       </div>
       <div class="badges" aria-label="badges">
@@ -322,24 +318,12 @@
         </div>
 
         <nav class="nav" id="nav">
-          <button data-page="fonctionnel" aria-selected="true">
-            Fonctionnel <span class="k">F</span>
-          </button>
-          <button data-page="technique" aria-selected="false">
-            Technique <span class="k">T</span>
-          </button>
-          <button data-page="api" aria-selected="false">
-            API <span class="k">A</span>
-          </button>
-          <button data-page="db" aria-selected="false">
-            Modèle DB <span class="k">D</span>
-          </button>
-          <button data-page="deploy" aria-selected="false">
-            Déploiement <span class="k">P</span>
-          </button>
-          <button data-page="flows" aria-selected="false">
-            Flux <span class="k">X</span>
-          </button>
+          <button data-page="fonctionnel" aria-selected="true">Fonctionnel <span class="k">F</span></button>
+          <button data-page="technique" aria-selected="false">Technique <span class="k">T</span></button>
+          <button data-page="api" aria-selected="false">API <span class="k">A</span></button>
+          <button data-page="db" aria-selected="false">Modèle DB <span class="k">D</span></button>
+          <button data-page="deploy" aria-selected="false">Déploiement <span class="k">P</span></button>
+          <button data-page="flows" aria-selected="false">Flux <span class="k">X</span></button>
         </nav>
       </aside>
 
@@ -347,9 +331,7 @@
         <!-- PAGE: FONCTIONNEL -->
         <section class="page active" id="page-fonctionnel" data-title="Fonctionnel">
           <h2>Documentation fonctionnelle</h2>
-          <p class="muted">
-            Périmètre produit, rôles, règles de provisioning/synchronisation, pointage, équipes, employés et routes UI.
-          </p>
+          <p class="muted">Périmètre produit, rôles, provisioning/synchronisation, pointage, équipes, employés et routes UI.</p>
 
           <div class="callout ok">
             <strong>Objectif</strong><br />
@@ -420,17 +402,14 @@
           <div class="grid">
             <div class="card">
               <h3>Automatique</h3>
-              <ul>
-                <li>Synchronisation toutes les <strong>2 minutes</strong></li>
-              </ul>
+              <ul><li>Synchronisation toutes les <strong>2 minutes</strong></li></ul>
             </div>
             <div class="card">
               <h3>Manuelle</h3>
-              <ul>
-                <li>Endpoint admin dédié (sync à la demande)</li>
-              </ul>
+              <ul><li>Endpoint admin dédié (sync à la demande)</li></ul>
             </div>
           </div>
+
           <div class="callout warn">
             <strong>Règles de cohérence</strong><br />
             Les comptes supprimés AD sont désactivés localement. Les comptes supprimés localement restent visibles dans “Créer un utilisateur” pour restauration.
@@ -468,10 +447,7 @@
           <h3>UI / Pages</h3>
           <table class="table">
             <thead>
-              <tr>
-                <th style="width:320px">Route</th>
-                <th>Description</th>
-              </tr>
+              <tr><th style="width:320px">Route</th><th>Description</th></tr>
             </thead>
             <tbody>
               <tr><td><code>/</code></td><td>Landing</td></tr>
@@ -499,13 +475,7 @@
 
           <h3>Stack</h3>
           <table class="table">
-            <thead>
-              <tr>
-                <th>Composant</th>
-                <th>Technologie</th>
-                <th>Rôle</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Composant</th><th>Technologie</th><th>Rôle</th></tr></thead>
             <tbody>
               <tr><td>Frontend</td><td>React + Vite</td><td>SPA / UI</td></tr>
               <tr><td>Backend</td><td>Node.js + Express</td><td>API REST + logique métier</td></tr>
@@ -534,6 +504,7 @@
               </ul>
             </div>
           </div>
+
           <div class="card" style="margin-top:12px;">
             <h3>Frontend</h3>
             <ul>
@@ -545,12 +516,12 @@
 
           <h3>Schéma logique</h3>
           <pre><code>[Frontend] -- JWT --> [Backend API] --> [MariaDB]
-                     |
-                     +--> [Active Directory (LDAPS)]  (login + sync)</code></pre>
+                 |
+                 +--> [Active Directory (LDAPS)]  (login + sync)</code></pre>
 
           <div class="callout ok">
             <strong>Convention</strong><br/>
-            Toute règle métier (horaires, clock-in/out, KPI, droits) est appliquée côté backend. Le frontend ne fait que piloter et afficher.
+            Toute règle métier (horaires, clock-in/out, KPI, droits) est appliquée côté backend.
           </div>
 
           <div class="footer">
@@ -612,7 +583,7 @@
           <table class="table">
             <thead><tr><th style="width:240px">Méthode</th><th>Endpoint</th><th>But</th></tr></thead>
             <tbody>
-              <tr><td><span class="pill">GET</span></td><td><code>/reports</code></td><td>KPIs / reporting (période, équipe, user)</td></tr>
+              <tr><td><span class="pill">GET</span></td><td><code>/reports</code></td><td>KPIs / reporting</td></tr>
             </tbody>
           </table>
 
@@ -637,7 +608,6 @@
           <h2>Modèle de données (Prisma)</h2>
           <p class="muted">Entités et champs principaux. Référence : <code>prisma/schema.prisma</code></p>
 
-          <h3>Entités</h3>
           <div class="grid">
             <div class="card">
               <h3>User</h3>
@@ -656,6 +626,7 @@
               </ul>
             </div>
           </div>
+
           <div class="grid" style="margin-top:12px;">
             <div class="card">
               <h3>Clock</h3>
@@ -705,36 +676,19 @@
           <table class="table">
             <thead><tr><th style="width:240px">Catégorie</th><th>Variables</th><th>Notes</th></tr></thead>
             <tbody>
-              <tr>
-                <td><span class="pill">LDAP</span></td>
-                <td><code>LDAP_*</code></td>
-                <td>Bind, Base DN, filtres, URL LDAPS</td>
-              </tr>
-              <tr>
-                <td><span class="pill">JWT</span></td>
-                <td><code>JWT_SECRET</code>, <code>JWT_TTL_MINUTES</code></td>
-                <td>Secret fort + TTL cohérent</td>
-              </tr>
-              <tr>
-                <td><span class="pill">Sync AD</span></td>
-                <td><code>AD_SYNC_ENABLED</code>, <code>AD_SYNC_INTERVAL_MINUTES</code></td>
-                <td>Auto-sync + fréquence</td>
-              </tr>
-              <tr>
-                <td><span class="pill">DB</span></td>
-                <td>Variables MariaDB</td>
-                <td>Host, user, pass, db</td>
-              </tr>
+              <tr><td><span class="pill">LDAP</span></td><td><code>LDAP_*</code></td><td>Bind, Base DN, filtres, URL LDAPS</td></tr>
+              <tr><td><span class="pill">JWT</span></td><td><code>JWT_SECRET</code>, <code>JWT_TTL_MINUTES</code></td><td>Secret fort + TTL cohérent</td></tr>
+              <tr><td><span class="pill">Sync AD</span></td><td><code>AD_SYNC_ENABLED</code>, <code>AD_SYNC_INTERVAL_MINUTES</code></td><td>Auto-sync + fréquence</td></tr>
+              <tr><td><span class="pill">DB</span></td><td>Variables MariaDB</td><td>Host, user, pass, db</td></tr>
             </tbody>
           </table>
 
           <h3>Migrations</h3>
-          <p>Exemple de commande :</p>
           <pre><code>docker compose exec backend npx prisma db push --schema /app/prisma/schema.prisma</code></pre>
 
           <div class="callout warn">
             <strong>Bonne pratique</strong><br/>
-            En production, privilégier <code>prisma migrate deploy</code> avec des migrations versionnées plutôt que <code>db push</code>.
+            En production, privilégier <code>prisma migrate deploy</code> (migrations versionnées) plutôt que <code>db push</code>.
           </div>
 
           <div class="footer">
@@ -822,22 +776,17 @@
 
       // Search
       const input = document.getElementById('search');
-      const allText = Object.entries(pages).map(([k, el])=>({k, el, text: el.innerText.toLowerCase()}));
+      const allText = Object.entries(pages).map(([k, el])=>({k, text: el.innerText.toLowerCase()}));
 
       input.addEventListener('input', ()=>{
         const q = input.value.trim().toLowerCase();
-        if(!q){
-          // reset: keep current selection
-          return;
-        }
-        // pick best match page
+        if(!q) return;
+
         let best = null;
         for(const item of allText){
           const idx = item.text.indexOf(q);
-          if(idx !== -1){
-            if(!best || idx < best.idx){
-              best = { key: item.k, idx };
-            }
+          if(idx !== -1 && (!best || idx < best.idx)){
+            best = { key: item.k, idx };
           }
         }
         if(best) setPage(best.key);

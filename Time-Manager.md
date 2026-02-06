@@ -1,560 +1,351 @@
 <html><body>
-<!--StartFragment--><h1 data-start="250" data-end="309">🕒 Time Manager – Documentation Fonctionnelle &amp; Technique</h1>
-<h2 data-start="311" data-end="331">📌 Vue d’ensemble</h2>
-<p data-start="333" data-end="512"><strong data-start="333" data-end="349">Time Manager</strong> est une application web interne de <strong data-start="385" data-end="440">gestion du pointage et du suivi du temps de travail</strong>, intégrée à <strong data-start="453" data-end="473">Active Directory</strong> pour l’authentification et les droits.</p>
-<ul data-start="514" data-end="742">
-<li data-start="514" data-end="558">
-<p data-start="516" data-end="558">Authentification <strong data-start="533" data-end="558">100 % AD (LDAP/LDAPS)</strong></p>
+<!--StartFragment--><h1 data-start="150" data-end="205">TimeManager — Documentation Fonctionnelle &amp; Technique</h1>
+<h2 data-start="207" data-end="218">Sommaire</h2>
+<ul data-start="219" data-end="904">
+<li data-start="219" data-end="247">
+<p data-start="221" data-end="247"><a data-start="221" data-end="247" class="decorated-link cursor-pointer" rel="noopener">1. Objectif<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="559" data-end="599">
-<p data-start="561" data-end="599">Application <strong data-start="573" data-end="599">stateless côté backend</strong></p>
+<li data-start="248" data-end="297">
+<p data-start="250" data-end="297"><a data-start="250" data-end="297" class="decorated-link cursor-pointer" rel="noopener">2. Rôles &amp; Permissions<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="600" data-end="663">
-<p data-start="602" data-end="663">Données fonctionnelles stockées <strong data-start="634" data-end="663">localement (localStorage)</strong></p>
+<li data-start="298" data-end="376">
+<p data-start="300" data-end="376"><a data-start="300" data-end="376" class="decorated-link cursor-pointer" rel="noopener">3. Authentification Active Directory<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="664" data-end="742">
-<p data-start="666" data-end="742">Stack légère, pensée pour un <strong data-start="695" data-end="742">déploiement rapide en environnement interne</strong></p>
+<li data-start="377" data-end="437">
+<p data-start="379" data-end="437"><a data-start="379" data-end="437" class="decorated-link cursor-pointer" rel="noopener">4. Provisioning Utilisateur<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-</ul>
-<hr data-start="744" data-end="747">
-<h2 data-start="749" data-end="774">🧭 Navigation &amp; Routes</h2>
-<h3 data-start="776" data-end="798"><code data-start="780" data-end="783">/</code> – Landing Page</h3>
-<ul data-start="799" data-end="876">
-<li data-start="799" data-end="818">
-<p data-start="801" data-end="818">Message d’accueil</p>
+<li data-start="438" data-end="486">
+<p data-start="440" data-end="486"><a data-start="440" data-end="486" class="decorated-link cursor-pointer" rel="noopener">5. Synchronisation AD<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="819" data-end="846">
-<p data-start="821" data-end="846">Bouton <strong data-start="828" data-end="846">“Se connecter”</strong></p>
+<li data-start="487" data-end="515">
+<p data-start="489" data-end="515"><a data-start="489" data-end="515" class="decorated-link cursor-pointer" rel="noopener">6. Pointage<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="847" data-end="876">
-<p data-start="849" data-end="876">Redirection vers <code data-start="866" data-end="876">/sign-in</code></p>
+<li data-start="516" data-end="542">
+<p data-start="518" data-end="542"><a data-start="518" data-end="542" class="decorated-link cursor-pointer" rel="noopener">7. Équipes<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-</ul>
-<hr data-start="878" data-end="881">
-<h3 data-start="883" data-end="909"><code data-start="887" data-end="897">/sign-in</code> – Connexion</h3>
-<ul data-start="910" data-end="1122">
-<li data-start="910" data-end="946">
-<p data-start="912" data-end="946">Formulaire <strong data-start="923" data-end="946">username / password</strong></p>
+<li data-start="543" data-end="595">
+<p data-start="545" data-end="595"><a data-start="545" data-end="595" class="decorated-link cursor-pointer" rel="noopener">8. Gestion des employés<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="947" data-end="983">
-<p data-start="949" data-end="983">Appel API : <code data-start="961" data-end="983">POST /api/auth/login</code></p>
+<li data-start="596" data-end="629">
+<p data-start="598" data-end="629"><a data-start="598" data-end="629" class="decorated-link cursor-pointer" rel="noopener">9. UI / Routes<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="984" data-end="1047">
-<p data-start="986" data-end="1000">Récupération :</p>
-<ul data-start="1003" data-end="1047">
-<li data-start="1003" data-end="1008">
-<p data-start="1005" data-end="1008">JWT</p>
+<li data-start="630" data-end="674">
+<p data-start="632" data-end="674"><a data-start="632" data-end="674" class="decorated-link cursor-pointer" rel="noopener">10. Stack Technique<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="1011" data-end="1018">
-<p data-start="1013" data-end="1018">rôles</p>
+<li data-start="675" data-end="713">
+<p data-start="677" data-end="713"><a data-start="677" data-end="713" class="decorated-link cursor-pointer" rel="noopener">11. Architecture<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="1021" data-end="1030">
-<p data-start="1023" data-end="1030">équipes</p>
+<li data-start="714" data-end="762">
+<p data-start="716" data-end="762"><a data-start="716" data-end="762" class="decorated-link cursor-pointer" rel="noopener">12. Modèle de données<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
-<li data-start="1033" data-end="1047">
-<p data-start="1035" data-end="1047">utilisateurs</p>
+<li data-start="763" data-end="783">
+<p data-start="765" data-end="783"><a data-start="765" data-end="783" class="decorated-link cursor-pointer" rel="noopener">13. API<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
+</li>
+<li data-start="784" data-end="824">
+<p data-start="786" data-end="824"><a data-start="786" data-end="824" class="decorated-link cursor-pointer" rel="noopener">14. Configuration<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
+</li>
+<li data-start="825" data-end="859">
+<p data-start="827" data-end="859"><a data-start="827" data-end="859" class="decorated-link cursor-pointer" rel="noopener">15. Migrations<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
+</li>
+<li data-start="860" data-end="904">
+<p data-start="862" data-end="904"><a data-start="862" data-end="904" class="decorated-link cursor-pointer" rel="noopener">16. Flux principaux<span aria-hidden="true" class="ms-0.5 inline-block align-middle leading-none"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" data-rtl-flip="" class="block h-[0.75em] w-[0.75em] stroke-current stroke-[0.75]"><use href="/cdn/assets/sprites-core-c9exbsc1.svg#304883" fill="currentColor"></use></svg></span></a></p>
 </li>
 </ul>
+<hr data-start="906" data-end="909">
+<h2 data-start="911" data-end="925">1. Objectif</h2>
+<p data-start="927" data-end="951"><strong data-start="927" data-end="942">TimeManager</strong> permet :</p>
+<ul data-start="952" data-end="1143">
+<li data-start="952" data-end="992">
+<p data-start="954" data-end="992">le <strong data-start="957" data-end="969">pointage</strong> (clock-in / clock-out)</p>
 </li>
-<li data-start="1048" data-end="1078">
-<p data-start="1050" data-end="1078">Stockage dans <code data-start="1064" data-end="1078">localStorage</code></p>
+<li data-start="993" data-end="1021">
+<p data-start="995" data-end="1021">la <strong data-start="998" data-end="1021">gestion des équipes</strong></p>
 </li>
-<li data-start="1079" data-end="1122">
-<p data-start="1081" data-end="1122">Redirection automatique vers <code data-start="1110" data-end="1122">/dashboard</code></p>
+<li data-start="1022" data-end="1057">
+<p data-start="1024" data-end="1057">la <strong data-start="1027" data-end="1057">gestion des collaborateurs</strong></p>
 </li>
-</ul>
-<hr data-start="1124" data-end="1127">
-<h3 data-start="1129" data-end="1163"><code data-start="1133" data-end="1145">/dashboard</code> – Tableau de bord</h3>
-<ul data-start="1164" data-end="1638">
-<li data-start="1164" data-end="1199">
-<p data-start="1166" data-end="1199">Informations utilisateur &amp; équipe</p>
-</li>
-<li data-start="1200" data-end="1289">
-<p data-start="1202" data-end="1224"><strong data-start="1202" data-end="1224">Filtres de période</strong></p>
-<ul data-start="1227" data-end="1289">
-<li data-start="1227" data-end="1236">
-<p data-start="1229" data-end="1236">Semaine</p>
-</li>
-<li data-start="1239" data-end="1245">
-<p data-start="1241" data-end="1245">Mois</p>
-</li>
-<li data-start="1248" data-end="1255">
-<p data-start="1250" data-end="1255">Année</p>
-</li>
-<li data-start="1258" data-end="1289">
-<p data-start="1260" data-end="1289">Période personnalisée (dates)</p>
+<li data-start="1058" data-end="1143">
+<p data-start="1060" data-end="1143">avec <strong data-start="1065" data-end="1088">authentification AD</strong> et <strong data-start="1092" data-end="1123">logique métier côté backend</strong> (RBAC + audit + DB)</p>
 </li>
 </ul>
-</li>
-<li data-start="1290" data-end="1401">
-<p data-start="1292" data-end="1314"><strong data-start="1292" data-end="1314">Indicateurs (KPIs)</strong></p>
-<ul data-start="1317" data-end="1401">
-<li data-start="1317" data-end="1333">
-<p data-start="1319" data-end="1333">Taux de retard</p>
-</li>
-<li data-start="1336" data-end="1380">
-<p data-start="1338" data-end="1380">Temps travaillé moyen (global / personnel)</p>
-</li>
-<li data-start="1383" data-end="1401">
-<p data-start="1385" data-end="1401">Taux d’assiduité</p>
-</li>
-</ul>
-</li>
-<li data-start="1402" data-end="1512">
-<p data-start="1404" data-end="1415"><strong data-start="1404" data-end="1415">Actions</strong></p>
-<ul data-start="1418" data-end="1512">
-<li data-start="1418" data-end="1430">
-<p data-start="1420" data-end="1430">Export CSV</p>
-</li>
-<li data-start="1433" data-end="1460">
-<p data-start="1435" data-end="1460">Reset des données (admin)</p>
-</li>
-<li data-start="1463" data-end="1496">
-<p data-start="1465" data-end="1496">Génération de pointages (admin)</p>
-</li>
-<li data-start="1499" data-end="1512">
-<p data-start="1501" data-end="1512">Déconnexion</p>
-</li>
-</ul>
-</li>
-<li data-start="1513" data-end="1587">
-<p data-start="1515" data-end="1538"><strong data-start="1515" data-end="1538">Accès conditionnels</strong></p>
-<ul data-start="1541" data-end="1587">
-<li data-start="1541" data-end="1562">
-<p data-start="1543" data-end="1562">Gestion des équipes</p>
-</li>
-<li data-start="1565" data-end="1587">
-<p data-start="1567" data-end="1587">Gestion des employés</p>
-</li>
-</ul>
-</li>
-<li data-start="1588" data-end="1638">
-<p data-start="1590" data-end="1638">Bouton <strong data-start="1597" data-end="1609">Pointage</strong> (modal clock-in / clock-out)</p>
-</li>
-</ul>
-<hr data-start="1640" data-end="1643">
-<h3 data-start="1645" data-end="1672"><code data-start="1649" data-end="1659">/profile</code> – Mon profil</h3>
-<ul data-start="1673" data-end="1773">
-<li data-start="1673" data-end="1678">
-<p data-start="1675" data-end="1678">Nom</p>
-</li>
-<li data-start="1679" data-end="1687">
-<p data-start="1681" data-end="1687">Équipe</p>
-</li>
-<li data-start="1688" data-end="1773">
-<p data-start="1690" data-end="1710">Message informatif :</p>
-<blockquote data-start="1713" data-end="1773">
-<p data-start="1715" data-end="1773">Le mot de passe se modifie côté Windows / Active Directory</p>
-</blockquote>
-</li>
-</ul>
-<hr data-start="1775" data-end="1778">
-<h3 data-start="1780" data-end="1827"><code data-start="1784" data-end="1804">/dashboard/members</code> – Gestion des employés</h3>
-<p data-start="1828" data-end="1861">🔐 <strong data-start="1831" data-end="1861">Manager / Admin uniquement</strong></p>
-<ul data-start="1863" data-end="2067">
-<li data-start="1863" data-end="1943">
-<p data-start="1865" data-end="1883">Liste des employés</p>
-<ul data-start="1886" data-end="1943">
-<li data-start="1886" data-end="1916">
-<p data-start="1888" data-end="1916">Filtrée par équipe (manager)</p>
-</li>
-<li data-start="1919" data-end="1943">
-<p data-start="1921" data-end="1943">Toutes équipes (admin)</p>
-</li>
-</ul>
-</li>
-<li data-start="1944" data-end="2028">
-<p data-start="1946" data-end="1967">Édition par employé :</p>
-<ul data-start="1970" data-end="2028">
-<li data-start="1970" data-end="2007">
-<p data-start="1972" data-end="2007">Type de contrat (CDI / CDD / Stage)</p>
-</li>
-<li data-start="2010" data-end="2028">
-<p data-start="2012" data-end="2028">Horaires AM / PM</p>
-</li>
-</ul>
-</li>
-<li data-start="2029" data-end="2067">
-<p data-start="2031" data-end="2067">Bouton <strong data-start="2038" data-end="2051">Appliquer</strong> pour sauvegarde</p>
-</li>
-</ul>
-<hr data-start="2069" data-end="2072">
-<h3 data-start="2074" data-end="2118"><code data-start="2078" data-end="2096">/dashboard/teams</code> – Gestion des équipes</h3>
-<p data-start="2119" data-end="2152">🔐 <strong data-start="2122" data-end="2152">Manager / Admin uniquement</strong></p>
-<ul data-start="2154" data-end="2299">
-<li data-start="2154" data-end="2230">
-<p data-start="2156" data-end="2173">Liste des équipes</p>
-<ul data-start="2176" data-end="2230">
-<li data-start="2176" data-end="2192">
-<p data-start="2178" data-end="2192">Toutes (admin)</p>
-</li>
-<li data-start="2195" data-end="2230">
-<p data-start="2197" data-end="2230">Personnalisées + liées au manager</p>
-</li>
-</ul>
-</li>
-<li data-start="2231" data-end="2299">
-<p data-start="2233" data-end="2253">Actions via modals :</p>
-<ul data-start="2256" data-end="2299">
-<li data-start="2256" data-end="2266">
-<p data-start="2258" data-end="2266">Création</p>
-</li>
-<li data-start="2269" data-end="2283">
-<p data-start="2271" data-end="2283">Modification</p>
-</li>
-<li data-start="2286" data-end="2299">
-<p data-start="2288" data-end="2299">Suppression</p>
-</li>
-</ul>
-</li>
-</ul>
-<hr data-start="2301" data-end="2304">
-<h3 data-start="2306" data-end="2359"><code data-start="2310" data-end="2339">/dashboard/teams/createteam</code> – Création d’équipe</h3>
-<ul data-start="2360" data-end="2482">
-<li data-start="2360" data-end="2377">
-<p data-start="2362" data-end="2377">Nom de l’équipe</p>
-</li>
-<li data-start="2378" data-end="2387">
-<p data-start="2380" data-end="2387">Manager</p>
-</li>
-<li data-start="2388" data-end="2397">
-<p data-start="2390" data-end="2397">Membres</p>
-</li>
-<li data-start="2398" data-end="2439">
-<p data-start="2400" data-end="2439">Création d’une <strong data-start="2415" data-end="2439">équipe personnalisée</strong></p>
-</li>
-<li data-start="2440" data-end="2482">
-<p data-start="2442" data-end="2482">Mise à jour automatique des utilisateurs</p>
-</li>
-</ul>
-<hr data-start="2484" data-end="2487">
-<h3 data-start="2489" data-end="2518"><code data-start="2493" data-end="2504">/clock-in</code> – Route alias</h3>
-<ul data-start="2519" data-end="2607">
-<li data-start="2519" data-end="2546">
-<p data-start="2521" data-end="2546">Non connecté → <code data-start="2536" data-end="2546">/sign-in</code></p>
-</li>
-<li data-start="2547" data-end="2572">
-<p data-start="2549" data-end="2572">Connecté → <code data-start="2560" data-end="2572">/dashboard</code></p>
-</li>
-<li data-start="2573" data-end="2607">
-<p data-start="2575" data-end="2607">Gère le comportement de pointage</p>
-</li>
-</ul>
-<hr data-start="2609" data-end="2612">
-<h2 data-start="2614" data-end="2638">⏱️ Règles de pointage</h2>
-<h3 data-start="2640" data-end="2652">Clock-in</h3>
-<ul data-start="2653" data-end="2811">
-<li data-start="2653" data-end="2736">
-<p data-start="2655" data-end="2665">Autorisé :</p>
-<ul data-start="2668" data-end="2736">
-<li data-start="2668" data-end="2685">
-<p data-start="2670" data-end="2685">après <strong data-start="2676" data-end="2685">08:00</strong></p>
-</li>
-<li data-start="2688" data-end="2736">
-<p data-start="2690" data-end="2736">avant la fin de journée (par défaut <strong data-start="2726" data-end="2735">17:00</strong>)</p>
-</li>
-</ul>
-</li>
-<li data-start="2737" data-end="2811">
-<p data-start="2739" data-end="2748">Respect :</p>
-<ul data-start="2751" data-end="2811">
-<li data-start="2751" data-end="2769">
-<p data-start="2753" data-end="2769">horaires AM / PM</p>
-</li>
-<li data-start="2772" data-end="2811">
-<p data-start="2774" data-end="2811">minutes de tolérance (<em data-start="2796" data-end="2810">grace period</em>)</p>
-</li>
-</ul>
-</li>
-</ul>
-<h3 data-start="2813" data-end="2826">Clock-out</h3>
-<ul data-start="2827" data-end="2957">
-<li data-start="2827" data-end="2902">
-<p data-start="2829" data-end="2856">Bloqué après l’heure de fin</p>
-<ul data-start="2859" data-end="2902">
-<li data-start="2859" data-end="2902">
-<p data-start="2861" data-end="2902">Message : <em data-start="2871" data-end="2902">“Pointage fermé après 17h00.”</em></p>
-</li>
-</ul>
-</li>
-<li data-start="2903" data-end="2957">
-<p data-start="2905" data-end="2957"><strong data-start="2905" data-end="2923">Auto clock-out</strong> si dépassement de l’horaire prévu</p>
-</li>
-</ul>
-<h3 data-start="2959" data-end="2971">Stockage</h3>
-<ul data-start="2972" data-end="3007">
-<li data-start="2972" data-end="3007">
-<p data-start="2974" data-end="3007">Données enregistrées localement :</p>
-</li>
-</ul>
-<pre class="overflow-visible! px-0!" data-start="3008" data-end="3050"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-text"><span><span>localStorage → tm_time_entries
-</span></span></code></div></div></pre>
-<hr data-start="3052" data-end="3055">
-<h2 data-start="3057" data-end="3078">🧱 Stack Technique</h2>
-<h3 data-start="3080" data-end="3092">Frontend</h3>
-<ul data-start="3093" data-end="3218">
-<li data-start="3093" data-end="3111">
-<p data-start="3095" data-end="3111"><strong data-start="3095" data-end="3111">React + Vite</strong></p>
-</li>
-<li data-start="3112" data-end="3164">
-<p data-start="3114" data-end="3126">SPA simple :</p>
-<ul data-start="3129" data-end="3164">
-<li data-start="3129" data-end="3141">
-<p data-start="3131" data-end="3141">état local</p>
-</li>
-<li data-start="3144" data-end="3164">
-<p data-start="3146" data-end="3164">rendu conditionnel</p>
-</li>
-</ul>
-</li>
-<li data-start="3165" data-end="3190">
-<p data-start="3167" data-end="3190">Démarrage rapide en dev</p>
-</li>
-<li data-start="3191" data-end="3218">
-<p data-start="3193" data-end="3218">Build léger en production</p>
-</li>
-</ul>
-<hr data-start="3220" data-end="3223">
-<h3 data-start="3225" data-end="3236">Backend</h3>
-<ul data-start="3237" data-end="3380">
-<li data-start="3237" data-end="3260">
-<p data-start="3239" data-end="3260"><strong data-start="3239" data-end="3260">Node.js + Express</strong></p>
-</li>
-<li data-start="3261" data-end="3278">
-<p data-start="3263" data-end="3278">API minimaliste</p>
-</li>
-<li data-start="3279" data-end="3320">
-<p data-start="3281" data-end="3320">Authentification via <strong data-start="3302" data-end="3320">ldapjs (LDAPS)</strong></p>
-</li>
-<li data-start="3321" data-end="3347">
-<p data-start="3323" data-end="3347">JWT via <strong data-start="3331" data-end="3347">jsonwebtoken</strong></p>
-</li>
-<li data-start="3348" data-end="3380">
-<p data-start="3350" data-end="3360">Sécurité :</p>
-<ul data-start="3363" data-end="3380">
-<li data-start="3363" data-end="3371">
-<p data-start="3365" data-end="3371">helmet</p>
-</li>
-<li data-start="3374" data-end="3380">
-<p data-start="3376" data-end="3380">cors</p>
-</li>
-</ul>
-</li>
-</ul>
-<hr data-start="3382" data-end="3385">
-<h3 data-start="3387" data-end="3405">Infrastructure</h3>
-<ul data-start="3406" data-end="3530">
-<li data-start="3406" data-end="3460">
-<p data-start="3408" data-end="3426"><strong data-start="3408" data-end="3426">Docker Compose</strong></p>
-<ul data-start="3429" data-end="3460">
-<li data-start="3429" data-end="3460">
-<p data-start="3431" data-end="3460">Stack isolée et reproductible</p>
-</li>
-</ul>
-</li>
-<li data-start="3461" data-end="3530">
-<p data-start="3463" data-end="3472"><strong data-start="3463" data-end="3472">Nginx</strong></p>
-<ul data-start="3475" data-end="3530">
-<li data-start="3475" data-end="3490">
-<p data-start="3477" data-end="3490">Reverse-proxy</p>
-</li>
-<li data-start="3493" data-end="3509">
-<p data-start="3495" data-end="3509"><code data-start="3495" data-end="3498">/</code> → frontend</p>
-</li>
-<li data-start="3512" data-end="3530">
-<p data-start="3514" data-end="3530"><code data-start="3514" data-end="3520">/api</code> → backend</p>
-</li>
-</ul>
-</li>
-</ul>
-<hr data-start="3532" data-end="3535">
-<h3 data-start="3537" data-end="3548">MariaDB</h3>
-<ul data-start="3549" data-end="3640">
-<li data-start="3549" data-end="3573">
-<p data-start="3551" data-end="3573">Présente dans la stack</p>
-</li>
-<li data-start="3574" data-end="3607">
-<p data-start="3576" data-end="3607">❌ <strong data-start="3578" data-end="3607">Non utilisée actuellement</strong></p>
-</li>
-<li data-start="3608" data-end="3640">
-<p data-start="3610" data-end="3640">Aucune requête DB dans le code</p>
-</li>
-</ul>
-<hr data-start="3642" data-end="3645">
-<h3 data-start="3647" data-end="3658">Mailpit</h3>
-<ul data-start="3659" data-end="3721">
-<li data-start="3659" data-end="3681">
-<p data-start="3661" data-end="3681">Serveur SMTP de test</p>
-</li>
-<li data-start="3682" data-end="3721">
-<p data-start="3684" data-end="3721">❌ <strong data-start="3686" data-end="3721">Non utilisé dans le code actuel</strong></p>
-</li>
-</ul>
-<hr data-start="3723" data-end="3726">
-<h2 data-start="3728" data-end="3759">🔐 Authentification &amp; Droits</h2>
-<h3 data-start="3761" data-end="3782">Source d’autorité</h3>
-<p data-start="3783" data-end="3823">👉 <strong data-start="3786" data-end="3823">Active Directory (Windows Server)</strong></p>
-<ul data-start="3825" data-end="3901">
-<li data-start="3825" data-end="3863">
-<p data-start="3827" data-end="3863">Aucun mot de passe stocké localement</p>
-</li>
-<li data-start="3864" data-end="3901">
-<p data-start="3866" data-end="3901">Aucun droit géré dans l’application</p>
-</li>
-</ul>
-<hr data-start="3903" data-end="3906">
-<h3 data-start="3908" data-end="3921">Processus</h3>
-<ol data-start="3922" data-end="4022">
-<li data-start="3922" data-end="3958">
-<p data-start="3925" data-end="3958">Authentification via LDAP / LDAPS</p>
-</li>
-<li data-start="3959" data-end="3989">
-<p data-start="3962" data-end="3989">Récupération des groupes AD</p>
-</li>
-<li data-start="3990" data-end="4022">
-<p data-start="3993" data-end="4022">Mapping des rôles applicatifs</p>
-</li>
-</ol>
-<hr data-start="4024" data-end="4027">
-<h3 data-start="4029" data-end="4052">Groupes AD utilisés</h3>
+<hr data-start="1145" data-end="1148">
+<h2 data-start="1150" data-end="1175">2. Rôles &amp; Permissions</h2>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Groupe AD | Rôle applicatif
--- | --
-GG_TM_Admins | ROLE_ADMIN
-GG_TM_Managers | ROLE_MANAGER
-GG_TM_Employees | ROLE_EMPLOYEE
+Rôle | Périmètre | Droits clés
+-- | -- | --
+ADMIN | Global | Accès complet, création d’équipes, provisioning utilisateurs, suppression
+MANAGER | Périmètre / équipe | Gestion des employés de son périmètre, gestion des équipes associées
+EMPLOYEE | Personnel | Pointage + consultation personnelles
 
 </div></div>
-<hr data-start="4222" data-end="4225">
-<h3 data-start="4227" data-end="4234">JWT</h3>
-<ul data-start="4235" data-end="4296">
-<li data-start="4235" data-end="4256">
-<p data-start="4237" data-end="4256">Généré côté backend</p>
+<hr data-start="4309" data-end="4312">
+<h2 data-start="4314" data-end="4336">10. Stack Technique</h2>
+<ul data-start="4338" data-end="4505">
+<li data-start="4338" data-end="4369">
+<p data-start="4340" data-end="4369"><strong data-start="4340" data-end="4352">Frontend</strong> : React + Vite</p>
 </li>
-<li data-start="4257" data-end="4275">
-<p data-start="4259" data-end="4275">TTL configurable</p>
+<li data-start="4370" data-end="4405">
+<p data-start="4372" data-end="4405"><strong data-start="4372" data-end="4383">Backend</strong> : Node.js + Express</p>
 </li>
-<li data-start="4276" data-end="4296">
-<p data-start="4278" data-end="4296">Stocké côté client</p>
+<li data-start="4406" data-end="4426">
+<p data-start="4408" data-end="4426"><strong data-start="4408" data-end="4414">DB</strong> : MariaDB</p>
 </li>
-</ul>
-<hr data-start="4298" data-end="4301">
-<h2 data-start="4303" data-end="4336">⚙️ Fonctionnalités disponibles</h2>
-<h3 data-start="4338" data-end="4360">✔ Authentification</h3>
-<ul data-start="4361" data-end="4409">
-<li data-start="4361" data-end="4373">
-<p data-start="4363" data-end="4373">Login LDAP</p>
+<li data-start="4427" data-end="4447">
+<p data-start="4429" data-end="4447"><strong data-start="4429" data-end="4436">ORM</strong> : Prisma</p>
 </li>
-<li data-start="4374" data-end="4394">
-<p data-start="4376" data-end="4394">Rôles automatiques</p>
+<li data-start="4448" data-end="4477">
+<p data-start="4450" data-end="4477"><strong data-start="4450" data-end="4467">Reverse proxy</strong> : Nginx</p>
 </li>
-<li data-start="4395" data-end="4409">
-<p data-start="4397" data-end="4409">JWT sécurisé</p>
+<li data-start="4478" data-end="4505">
+<p data-start="4480" data-end="4505"><strong data-start="4480" data-end="4493">SMTP test</strong> : Mailpit</p>
 </li>
 </ul>
-<hr data-start="4411" data-end="4414">
-<h3 data-start="4416" data-end="4430">✔ Pointage</h3>
-<ul data-start="4431" data-end="4500">
-<li data-start="4431" data-end="4453">
-<p data-start="4433" data-end="4453">Clock-in / Clock-out</p>
+<hr data-start="4507" data-end="4510">
+<h2 data-start="4512" data-end="4531">11. Architecture</h2>
+<h3 data-start="4533" data-end="4557">11.1 Responsabilités</h3>
+<ul data-start="4558" data-end="4708">
+<li data-start="4558" data-end="4595">
+<p data-start="4560" data-end="4595"><strong data-start="4560" data-end="4566">AD</strong> : identité + groupes (rôles)</p>
 </li>
-<li data-start="4454" data-end="4471">
-<p data-start="4456" data-end="4471">Règles horaires</p>
+<li data-start="4596" data-end="4655">
+<p data-start="4598" data-end="4655"><strong data-start="4598" data-end="4609">Backend</strong> : logique métier + RBAC + audit + persistance</p>
 </li>
-<li data-start="4472" data-end="4483">
-<p data-start="4474" data-end="4483">Tolérance</p>
-</li>
-<li data-start="4484" data-end="4500">
-<p data-start="4486" data-end="4500">Auto clock-out</p>
+<li data-start="4656" data-end="4708">
+<p data-start="4658" data-end="4708"><strong data-start="4658" data-end="4670">Frontend</strong> : UI (pas de logique métier critique)</p>
 </li>
 </ul>
-<hr data-start="4502" data-end="4505">
-<h3 data-start="4507" data-end="4525">✔ Statistiques</h3>
-<ul data-start="4526" data-end="4626">
-<li data-start="4526" data-end="4558">
-<p data-start="4528" data-end="4558">Heures travaillées par période</p>
+<h3 data-start="4710" data-end="4745">11.2 Schéma logique (simplifié)</h3>
+<ul data-start="4746" data-end="4836">
+<li data-start="4746" data-end="4778">
+<p data-start="4748" data-end="4778">Frontend → (JWT) → Backend API</p>
 </li>
-<li data-start="4559" data-end="4575">
-<p data-start="4561" data-end="4575">Taux de retard</p>
+<li data-start="4779" data-end="4802">
+<p data-start="4781" data-end="4802">Backend API → MariaDB</p>
 </li>
-<li data-start="4576" data-end="4594">
-<p data-start="4578" data-end="4594">Taux d’assiduité</p>
-</li>
-<li data-start="4595" data-end="4626">
-<p data-start="4597" data-end="4626">Temps moyen par collaborateur</p>
+<li data-start="4803" data-end="4836">
+<p data-start="4805" data-end="4836">Backend API → AD (LDAPS + sync)</p>
 </li>
 </ul>
-<hr data-start="4628" data-end="4631">
-<h3 data-start="4633" data-end="4662">✔ Export &amp; administration</h3>
-<ul data-start="4663" data-end="4751">
-<li data-start="4663" data-end="4675">
-<p data-start="4665" data-end="4675">Export CSV</p>
+<hr data-start="4838" data-end="4841">
+<h2 data-start="4843" data-end="4867">12. Modèle de données</h2>
+<h3 data-start="4869" data-end="4897">12.1 Entités principales</h3>
+<ul data-start="4898" data-end="4963">
+<li data-start="4898" data-end="4908">
+<p data-start="4900" data-end="4908"><strong data-start="4900" data-end="4908">User</strong></p>
 </li>
-<li data-start="4676" data-end="4711">
-<p data-start="4678" data-end="4711">Reset des données locales (admin)</p>
+<li data-start="4909" data-end="4919">
+<p data-start="4911" data-end="4919"><strong data-start="4911" data-end="4919">Team</strong></p>
 </li>
-<li data-start="4712" data-end="4751">
-<p data-start="4714" data-end="4751">Génération de données de test (admin)</p>
+<li data-start="4920" data-end="4936">
+<p data-start="4922" data-end="4936"><strong data-start="4922" data-end="4936">TeamMember</strong></p>
 </li>
-</ul>
-<hr data-start="4753" data-end="4756">
-<h3 data-start="4758" data-end="4784">✔ Gestion des employés</h3>
-<ul data-start="4785" data-end="4837">
-<li data-start="4785" data-end="4795">
-<p data-start="4787" data-end="4795">Contrats</p>
+<li data-start="4937" data-end="4948">
+<p data-start="4939" data-end="4948"><strong data-start="4939" data-end="4948">Clock</strong></p>
 </li>
-<li data-start="4796" data-end="4820">
-<p data-start="4798" data-end="4820">Horaires personnalisés</p>
-</li>
-<li data-start="4821" data-end="4837">
-<p data-start="4823" data-end="4837">Vue par équipe</p>
+<li data-start="4949" data-end="4963">
+<p data-start="4951" data-end="4963"><strong data-start="4951" data-end="4963">AuditLog</strong></p>
 </li>
 </ul>
-<hr data-start="4839" data-end="4842">
-<h3 data-start="4844" data-end="4869">✔ Gestion des équipes</h3>
-<ul data-start="4870" data-end="4954">
-<li data-start="4870" data-end="4894">
-<p data-start="4872" data-end="4894">Équipes personnalisées</p>
+<h3 data-start="4965" data-end="4992">12.2 Champs clés (User)</h3>
+<ul data-start="4993" data-end="5209">
+<li data-start="4993" data-end="5040">
+<p data-start="4995" data-end="5040">Identité : <code data-start="5006" data-end="5016">username</code>, <code data-start="5018" data-end="5031">displayName</code>, <code data-start="5033" data-end="5040">roles</code></p>
 </li>
-<li data-start="4895" data-end="4916">
-<p data-start="4897" data-end="4916">Gestion des membres</p>
+<li data-start="5041" data-end="5062">
+<p data-start="5043" data-end="5062">RH : <code data-start="5048" data-end="5062">contractType</code></p>
 </li>
-<li data-start="4917" data-end="4954">
-<p data-start="4919" data-end="4954">Droits différenciés manager / admin</p>
+<li data-start="5063" data-end="5153">
+<p data-start="5065" data-end="5075">Horaires :</p>
+<ul data-start="5078" data-end="5153">
+<li data-start="5078" data-end="5114">
+<p data-start="5080" data-end="5114"><code data-start="5080" data-end="5097">scheduleAmStart</code>, <code data-start="5099" data-end="5114">scheduleAmEnd</code></p>
 </li>
-</ul>
-<hr data-start="4956" data-end="4959">
-<h2 data-start="4961" data-end="4984">⚠️ Points importants</h2>
-<ul data-start="4986" data-end="5194">
-<li data-start="4986" data-end="5025">
-<p data-start="4988" data-end="5025">❗ <strong data-start="4990" data-end="5025">Aucune base de données utilisée</strong></p>
-</li>
-<li data-start="5026" data-end="5091">
-<p data-start="5028" data-end="5091">❗ <strong data-start="5030" data-end="5091">Toutes les données métier sont stockées en <code data-start="5075" data-end="5089">localStorage</code></strong></p>
-</li>
-<li data-start="5092" data-end="5137">
-<p data-start="5094" data-end="5137">❗ <strong data-start="5096" data-end="5137">Le backend ne fournit aucune API CRUD</strong></p>
-</li>
-<li data-start="5138" data-end="5194">
-<p data-start="5140" data-end="5194">MariaDB &amp; Mailpit sont présents mais <strong data-start="5177" data-end="5194">non exploités</strong></p>
+<li data-start="5117" data-end="5153">
+<p data-start="5119" data-end="5153"><code data-start="5119" data-end="5136">schedulePmStart</code>, <code data-start="5138" data-end="5153">schedulePmEnd</code></p>
 </li>
 </ul>
-<hr data-start="5196" data-end="5199">
-<h2 data-start="5201" data-end="5227">📎 Évolutions possibles</h2>
-<ul data-start="5229" data-end="5370">
-<li data-start="5229" data-end="5269">
-<p data-start="5231" data-end="5269">Passage du stockage local vers MariaDB</p>
 </li>
-<li data-start="5270" data-end="5305">
-<p data-start="5272" data-end="5305">API CRUD pour pointages / équipes</p>
+<li data-start="5154" data-end="5209">
+<p data-start="5156" data-end="5164">Statut :</p>
+<ul data-start="5167" data-end="5209">
+<li data-start="5167" data-end="5209">
+<p data-start="5169" data-end="5209"><code data-start="5169" data-end="5179">isActive</code>, <code data-start="5181" data-end="5192">isDeleted</code>, <code data-start="5194" data-end="5209">isProvisioned</code></p>
 </li>
-<li data-start="5306" data-end="5334">
-<p data-start="5308" data-end="5334">Historisation multi-postes</p>
+</ul>
 </li>
-<li data-start="5335" data-end="5357">
-<p data-start="5337" data-end="5357">Audit &amp; logs serveur</p>
+</ul>
+<blockquote data-start="5211" data-end="5245">
+<p data-start="5213" data-end="5245">Fichier : <code data-start="5223" data-end="5245">prisma/schema.prisma</code></p>
+</blockquote>
+<hr data-start="5247" data-end="5250">
+<h2 data-start="5252" data-end="5262">13. API</h2>
+<h3 data-start="5264" data-end="5277">13.1 Auth</h3>
+<ul data-start="5278" data-end="5360">
+<li data-start="5278" data-end="5298">
+<p data-start="5280" data-end="5298"><code data-start="5280" data-end="5298">POST /auth/login</code></p>
 </li>
-<li data-start="5358" data-end="5370">
-<p data-start="5360" data-end="5370">Export PDF</p></li></ul><!--EndFragment-->
+<li data-start="5299" data-end="5321">
+<p data-start="5301" data-end="5321"><code data-start="5301" data-end="5321">POST /auth/refresh</code></p>
+</li>
+<li data-start="5322" data-end="5343">
+<p data-start="5324" data-end="5343"><code data-start="5324" data-end="5343">POST /auth/logout</code></p>
+</li>
+<li data-start="5344" data-end="5360">
+<p data-start="5346" data-end="5360"><code data-start="5346" data-end="5360">GET /auth/me</code></p>
+</li>
+</ul>
+<h3 data-start="5362" data-end="5376">13.2 Users</h3>
+<ul data-start="5377" data-end="5497">
+<li data-start="5377" data-end="5391">
+<p data-start="5379" data-end="5391"><code data-start="5379" data-end="5391">GET /users</code></p>
+</li>
+<li data-start="5392" data-end="5410">
+<p data-start="5394" data-end="5410"><code data-start="5394" data-end="5410">GET /users/:id</code></p>
+</li>
+<li data-start="5411" data-end="5429">
+<p data-start="5413" data-end="5429"><code data-start="5413" data-end="5429">PUT /users/:id</code></p>
+</li>
+<li data-start="5430" data-end="5467">
+<p data-start="5432" data-end="5467"><code data-start="5432" data-end="5451">DELETE /users/:id</code> <em data-start="5452" data-end="5467">(soft delete)</em></p>
+</li>
+<li data-start="5468" data-end="5497">
+<p data-start="5470" data-end="5497"><code data-start="5470" data-end="5497">POST /users/:id/provision</code></p>
+</li>
+</ul>
+<h3 data-start="5499" data-end="5513">13.3 Teams</h3>
+<ul data-start="5514" data-end="5585">
+<li data-start="5514" data-end="5528">
+<p data-start="5516" data-end="5528"><code data-start="5516" data-end="5528">GET /teams</code></p>
+</li>
+<li data-start="5529" data-end="5544">
+<p data-start="5531" data-end="5544"><code data-start="5531" data-end="5544">POST /teams</code></p>
+</li>
+<li data-start="5545" data-end="5563">
+<p data-start="5547" data-end="5563"><code data-start="5547" data-end="5563">PUT /teams/:id</code></p>
+</li>
+<li data-start="5564" data-end="5585">
+<p data-start="5566" data-end="5585"><code data-start="5566" data-end="5585">DELETE /teams/:id</code></p>
+</li>
+</ul>
+<h3 data-start="5587" data-end="5602">13.4 Clocks</h3>
+<ul data-start="5603" data-end="5661">
+<li data-start="5603" data-end="5619">
+<p data-start="5605" data-end="5619"><code data-start="5605" data-end="5619">POST /clocks</code></p>
+</li>
+<li data-start="5620" data-end="5635">
+<p data-start="5622" data-end="5635"><code data-start="5622" data-end="5635">GET /clocks</code></p>
+</li>
+<li data-start="5636" data-end="5661">
+<p data-start="5638" data-end="5661"><code data-start="5638" data-end="5661">GET /users/:id/clocks</code></p>
+</li>
+</ul>
+<h3 data-start="5663" data-end="5679">13.5 Reports</h3>
+<ul data-start="5680" data-end="5696">
+<li data-start="5680" data-end="5696">
+<p data-start="5682" data-end="5696"><code data-start="5682" data-end="5696">GET /reports</code></p>
+</li>
+</ul>
+<h3 data-start="5698" data-end="5712">13.6 Admin</h3>
+<ul data-start="5713" data-end="5779">
+<li data-start="5713" data-end="5736">
+<p data-start="5715" data-end="5736"><code data-start="5715" data-end="5736">POST /admin/sync-ad</code></p>
+</li>
+<li data-start="5737" data-end="5758">
+<p data-start="5739" data-end="5758"><code data-start="5739" data-end="5758">POST /admin/reset</code></p>
+</li>
+<li data-start="5759" data-end="5779">
+<p data-start="5761" data-end="5779"><code data-start="5761" data-end="5779">POST /admin/seed</code></p>
+</li>
+</ul>
+<blockquote data-start="5781" data-end="5803">
+<p data-start="5783" data-end="5803">Fichier : <code data-start="5793" data-end="5803">index.js</code></p>
+</blockquote>
+<hr data-start="5805" data-end="5808">
+<h2 data-start="5810" data-end="5830">14. Configuration</h2>
+<h3 data-start="5832" data-end="5849">14.1 Fichiers</h3>
+<ul data-start="5850" data-end="5874">
+<li data-start="5850" data-end="5865">
+<p data-start="5852" data-end="5865"><code data-start="5852" data-end="5865">compose.yml</code></p>
+</li>
+<li data-start="5866" data-end="5874">
+<p data-start="5868" data-end="5874"><code data-start="5868" data-end="5874">.env</code></p>
+</li>
+</ul>
+<h3 data-start="5876" data-end="5899">14.2 Variables clés</h3>
+<ul data-start="5900" data-end="6085">
+<li data-start="5900" data-end="5942">
+<p data-start="5902" data-end="5942">LDAP : <code data-start="5909" data-end="5917">LDAP_*</code> (bind, base DN, filtres)</p>
+</li>
+<li data-start="5943" data-end="5982">
+<p data-start="5945" data-end="5982">JWT : <code data-start="5951" data-end="5963">JWT_SECRET</code>, <code data-start="5965" data-end="5982">JWT_TTL_MINUTES</code></p>
+</li>
+<li data-start="5983" data-end="6047">
+<p data-start="5985" data-end="5994">Sync AD :</p>
+<ul data-start="5997" data-end="6047">
+<li data-start="5997" data-end="6016">
+<p data-start="5999" data-end="6016"><code data-start="5999" data-end="6016">AD_SYNC_ENABLED</code></p>
+</li>
+<li data-start="6019" data-end="6047">
+<p data-start="6021" data-end="6047"><code data-start="6021" data-end="6047">AD_SYNC_INTERVAL_MINUTES</code></p>
+</li>
+</ul>
+</li>
+<li data-start="6048" data-end="6085">
+<p data-start="6050" data-end="6085">DB : variables de connexion MariaDB</p>
+</li>
+</ul>
+<hr data-start="6087" data-end="6090">
+<h2 data-start="6092" data-end="6109">15. Migrations</h2>
+<p data-start="6111" data-end="6131">Commande (exemple) :</p>
+<pre class="overflow-visible! px-0!" data-start="6132" data-end="6225"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>docker compose </span><span><span class="hljs-built_in">exec</span></span><span> backend npx prisma db push --schema /app/prisma/schema.prisma
+</span></span></code></div></div></pre>
+<hr data-start="6227" data-end="6230">
+<h2 data-start="6232" data-end="6254">16. Flux principaux</h2>
+<h3 data-start="6256" data-end="6270">16.1 Login</h3>
+<ol data-start="6271" data-end="6446">
+<li data-start="6271" data-end="6314">
+<p data-start="6274" data-end="6314">L’utilisateur saisit ses identifiants AD</p>
+</li>
+<li data-start="6315" data-end="6361">
+<p data-start="6318" data-end="6361">Backend : bind LDAPS + récupération groupes</p>
+</li>
+<li data-start="6362" data-end="6378">
+<p data-start="6365" data-end="6378">Mapping rôles</p>
+</li>
+<li data-start="6379" data-end="6418">
+<p data-start="6382" data-end="6418">Vérifie <code data-start="6390" data-end="6405">isProvisioned</code> (sauf ADMIN)</p>
+</li>
+<li data-start="6419" data-end="6446">
+<p data-start="6422" data-end="6446">Renvoie JWT + infos user</p>
+</li>
+</ol>
+<h3 data-start="6448" data-end="6469">16.2 Provisioning</h3>
+<ol data-start="6470" data-end="6633">
+<li data-start="6470" data-end="6528">
+<p data-start="6473" data-end="6528">Admin/Manager sélectionne un utilisateur AD synchronisé</p>
+</li>
+<li data-start="6529" data-end="6566">
+<p data-start="6532" data-end="6566">Saisit contrat + horaires + équipe</p>
+</li>
+<li data-start="6567" data-end="6607">
+<p data-start="6570" data-end="6607">Backend : <code data-start="6580" data-end="6607">POST /users/:id/provision</code></p>
+</li>
+<li data-start="6608" data-end="6633">
+<p data-start="6611" data-end="6633"><code data-start="6611" data-end="6633">isProvisioned = true</code></p>
+</li>
+</ol>
+<h3 data-start="6635" data-end="6651">16.3 Sync AD</h3>
+<ol data-start="6652" data-end="6818">
+<li data-start="6652" data-end="6696">
+<p data-start="6655" data-end="6696">Backend utilise un compte de service LDAP</p>
+</li>
+<li data-start="6697" data-end="6740">
+<p data-start="6700" data-end="6740">Lecture des comptes cibles (OU / filtre)</p>
+</li>
+<li data-start="6741" data-end="6764">
+<p data-start="6744" data-end="6764">Upsert/refresh en DB</p>
+</li>
+<li data-start="6765" data-end="6818">
+<p data-start="6768" data-end="6818">Désactivation locale des absents (ou supprimés AD)</p></li></ol><!--EndFragment-->
 </body>
 </html>

@@ -112,11 +112,11 @@ Objectif : créer un **profil applicatif** (contrat + horaires + équipe) à par
 | `/sign-in` | Connexion AD |
 | `/dashboard` | KPIs + actions |
 | `/profile` | Profil |
-| `/dashboard/members` | Liste employés |
-| `/dashboard/members/:id` | Détail employé |
-| `/dashboard/members/create` | Provisioning |
-| `/dashboard/teams` | Liste équipes |
-| `/dashboard/teams/createteam` | Création équipe |
+| `/members` | Liste employés |
+| `/members/:id` | Détail employé |
+| `/members/create` | Provisioning |
+| `/teams` | Liste équipes |
+| `/teams/createteam` | Création équipe |
 
 ---
 
